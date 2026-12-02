@@ -12,7 +12,7 @@ import {
 } from './lib.js';
 import { Modal, Empty, Head } from './ui.jsx';
 
-// Consistent avatar initials color
+
 const AVATAR_COLORS = [
   'bg-emerald-500 text-white',
   'bg-blue-500 text-white',
@@ -857,13 +857,12 @@ function ActivityItemCard({ item, nm, groupName, onSelect }) {
       <div className="text-right shrink-0">
         <span className="text-xs font-semibold block text-gray-900">{fmt(item.amount)}</span>
         <span
-          className={`text-xs font-medium ${
-            share.type === 'lent'
+          className={`text-xs font-medium ${share.type === 'lent'
               ? 'text-green-600'
               : share.type === 'borrowed'
-              ? 'text-red-500'
-              : 'text-gray-400'
-          }`}
+                ? 'text-red-500'
+                : 'text-gray-400'
+            }`}
         >
           {share.type === 'lent' && `you lent ${fmt(share.amount)}`}
           {share.type === 'borrowed' && `you borrowed ${fmt(share.amount)}`}
@@ -1058,8 +1057,8 @@ function ExpenseModal({ scope, defaultParticipant, editItem, onClose }) {
                 {Math.abs(payersSum - amt) < 0.01
                   ? 'Matches total'
                   : payersSum < amt
-                  ? `${fmt(amt - payersSum)} remaining`
-                  : `Over by ${fmt(payersSum - amt)}`}
+                    ? `${fmt(amt - payersSum)} remaining`
+                    : `Over by ${fmt(payersSum - amt)}`}
               </span>
             </div>
           </div>
@@ -1436,9 +1435,8 @@ function GroupModal({ onClose, onCreated }) {
           <button
             key={gt.id}
             onClick={() => setType(gt.id)}
-            className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-xs font-semibold transition ${
-              type === gt.id ? 'border-brand bg-brand-soft text-brand' : 'border-gray-200 text-gray-600'
-            }`}
+            className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-xs font-semibold transition ${type === gt.id ? 'border-brand bg-brand-soft text-brand' : 'border-gray-200 text-gray-600'
+              }`}
           >
             <GroupTypeIcon type={gt.id} size={18} />
             {gt.label}
@@ -1455,9 +1453,8 @@ function GroupModal({ onClose, onCreated }) {
           <button
             key={p.id}
             onClick={() => tog(p.id)}
-            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-              members.includes(p.id) ? 'border-brand bg-brand text-white' : 'border-gray-200 text-gray-700 bg-white'
-            }`}
+            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${members.includes(p.id) ? 'border-brand bg-brand text-white' : 'border-gray-200 text-gray-700 bg-white'
+              }`}
           >
             {p.name} {p.id === 'me' && '(You)'}
           </button>
@@ -1565,9 +1562,8 @@ function GroupSettingsModal({ group, balances, onClose, onDeleted }) {
               <button
                 key={gt.id}
                 onClick={() => setType(gt.id)}
-                className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-xs font-semibold transition ${
-                  type === gt.id ? 'border-brand bg-brand-soft text-brand' : 'border-gray-200 text-gray-600'
-                }`}
+                className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-xs font-semibold transition ${type === gt.id ? 'border-brand bg-brand-soft text-brand' : 'border-gray-200 text-gray-600'
+                  }`}
               >
                 <GroupTypeIcon type={gt.id} size={18} />
                 {gt.label}
