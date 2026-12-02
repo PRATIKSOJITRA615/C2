@@ -3,7 +3,7 @@ import {
   Plus, Users, UserPlus, ArrowRight, ChevronLeft, ChevronRight, Trash2,
   HandCoins, Edit3, Settings, Check, Heart, Plane, Home, Utensils,
   ShoppingCart, Film, Zap, ShoppingBag, Receipt, ArrowUpRight,
-  ArrowDownLeft, Sparkles, SlidersHorizontal, CheckCircle2, AlertCircle
+  ArrowDownLeft, SlidersHorizontal, CheckCircle2, AlertCircle
 } from 'lucide-react';
 import { useStore } from './store.jsx';
 import {
@@ -58,7 +58,7 @@ function GroupTypeIcon({ type, size = 18, className = '' }) {
 }
 
 export default function Splits() {
-  const { s, add, upd, del, batch } = useStore();
+  const { s, add, upd, del } = useStore();
   const [activeTab, setActiveTab] = useState('groups'); // 'groups' | 'friends' | 'activity'
   const [scopeGroup, setScopeGroup] = useState(null);    // null | 'direct' | groupId
   const [scopeFriend, setScopeFriend] = useState(null);  // null | friendId
@@ -91,93 +91,6 @@ export default function Splits() {
     const sets = s.settlements.map(st => ({ ...st, _kind: 'settlement' }));
     return [...exps, ...sets].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   }, [s.expenses, s.settlements]);
-
-  // Sample data loader for demonstration
-  const loadDemoData = () => {
-    const friendPriya = { id: 'demo_priya', name: 'Priya' };
-    const friendRahul = { id: 'demo_rahul', name: 'Rahul' };
-    const friendAmit = { id: 'demo_amit', name: 'Amit' };
-    const newPeople = [
-      ...s.people.filter(p => !['demo_priya', 'demo_rahul', 'demo_amit'].includes(p.id)),
-      friendPriya, friendRahul, friendAmit
-    ];
-
-    const demoGroupId = 'demo_goa_trip';
-    const demoGroup = {
-      id: demoGroupId,
-      name: 'Goa Trip 🏖️',
-      type: 'trip',
-      members: ['me', 'demo_priya', 'demo_rahul', 'demo_amit'],
-      simplifyDebts: true
-    };
-
-    const d = today();
-    const demoExpenses = [
-      {
-        id: 'demo_exp_1',
-        groupId: demoGroupId,
-        desc: 'Beach Resort Villa',
-        amount: 8000,
-        date: d,
-        category: 'home',
-        paidBy: 'me',
-        splitType: 'equal',
-        splits: { me: 2000, demo_priya: 2000, demo_rahul: 2000, demo_amit: 2000 }
-      },
-      {
-        id: 'demo_exp_2',
-        groupId: demoGroupId,
-        desc: 'Seafood Shack Dinner',
-        amount: 3200,
-        date: d,
-        category: 'food',
-        paidBy: 'demo_priya',
-        splitType: 'equal',
-        splits: { me: 800, demo_priya: 800, demo_rahul: 800, demo_amit: 800 }
-      },
-      {
-        id: 'demo_exp_3',
-        groupId: demoGroupId,
-        desc: 'Scooter Rentals (4 bikes)',
-        amount: 2400,
-        date: d,
-        category: 'transport',
-        paidBy: 'demo_rahul',
-        splitType: 'equal',
-        splits: { me: 600, demo_priya: 600, demo_rahul: 600, demo_amit: 600 }
-      },
-      {
-        id: 'demo_exp_4',
-        groupId: demoGroupId,
-        desc: 'Water Sports at Baga',
-        amount: 1500,
-        date: d,
-        category: 'entertainment',
-        paidBy: 'me',
-        splitType: 'exact',
-        splits: { me: 500, demo_amit: 1000 }
-      }
-    ];
-
-    const demoSettlements = [
-      {
-        id: 'demo_set_1',
-        groupId: demoGroupId,
-        from: 'demo_amit',
-        to: 'me',
-        amount: 1000,
-        date: d
-      }
-    ];
-
-    batch(prev => ({
-      ...prev,
-      people: newPeople,
-      groups: [demoGroup, ...prev.groups.filter(g => g.id !== demoGroupId)],
-      expenses: [...demoExpenses, ...prev.expenses.filter(e => e.groupId !== demoGroupId)],
-      settlements: [...demoSettlements, ...prev.settlements.filter(s => s.groupId !== demoGroupId)]
-    }));
-  };
 
   // ==========================================
   // VIEW 1: FRIEND DETAIL VIEW
@@ -689,20 +602,6 @@ export default function Splits() {
               <ChevronRight size={16} className="text-gray-300" />
             </div>
           </button>
-
-          {/* Load Demo Data helper banner if user has no groups */}
-          {s.groups.length === 0 && (
-            <div className="card mt-4 bg-orange-50/60 !border-brand/30 p-4 text-center">
-              <Sparkles size={24} className="mx-auto mb-1.5 text-brand" />
-              <p className="font-semibold text-gray-800 text-sm">Experience Splitwise Group Logic</p>
-              <p className="text-xs text-gray-500 mt-0.5 mb-3">
-                Load a sample Goa Trip with expenses, multiple splits, and debt simplification.
-              </p>
-              <button onClick={loadDemoData} className="btn !py-2 !text-xs w-full">
-                Load Sample Goa Trip Group
-              </button>
-            </div>
-          )}
         </div>
       )}
 
