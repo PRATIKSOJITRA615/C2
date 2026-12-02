@@ -1,0 +1,10 @@
+{
+  "appId": "com.finhub.app",
+  "appName": "C2",
+  "webDir": "dist",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#ED9254"
+    }
+  }
+}
