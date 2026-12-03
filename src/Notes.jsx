@@ -6,7 +6,7 @@ import { Modal, Empty, Head } from './ui.jsx';
 const COLORS = ['#FFE9A8', '#FFD3B0', '#C9EBD2', '#CFE3FF', '#F3D1F4'];
 export default function Notes() {
   const { s, add, upd, del } = useStore();
-  const [ed, setEd] = useState(null); // null | {id?, text, color}
+  const [ed, setEd] = useState(null);
   const save = () => { if (ed.text.trim()) (ed.id ? upd('notes', ed.id, { text: ed.text, color: ed.color }) : add('notes', { text: ed.text, color: ed.color })); setEd(null); };
   return (
     <div>
