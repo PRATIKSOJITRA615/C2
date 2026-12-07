@@ -1,11 +1,13 @@
 {
   "css.lint.unknownAtRules": "ignore",
   "java.import.gradle.enabled": false,
+  "java.configuration.updateBuildConfiguration": "disabled",
   "java.import.exclusions": [
     "**/node_modules/**",
     "**/.metadata/**",
     "**/archetype-resources/**",
     "**/META-INF/maven/**",
     "**/.git/**"
-  ]
+  ],
+  "gradle.autoDetect": "off"
 }
