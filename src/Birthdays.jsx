@@ -122,7 +122,7 @@ export default function Birthdays() {
             {perm === 'granted' && cfg.enabled ? <BellRing size={17} /> : <Bell size={17} />}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-gray-800">
+            <p className="text-xs font-semibold leading-snug text-gray-800">
               {perm === 'granted' && cfg.enabled
                 ? `Reminders active · ${formatTime12(cfg.hour, cfg.minute)}`
                 : perm === 'denied'
@@ -131,7 +131,7 @@ export default function Birthdays() {
                 ? 'Reminders paused'
                 : 'Enable date notifications'}
             </p>
-            <p className="truncate text-[11px] text-gray-400">
+            <p className="text-[11px] leading-snug text-gray-400">
               {perm === 'granted' && cfg.enabled
                 ? cfg.dayBefore
                   ? 'Notifies on the date & 1 day before'
@@ -166,15 +166,15 @@ export default function Birthdays() {
           <div className="space-y-2">
             {dueItems.map(item => (
               <div key={item.id} className="flex items-center justify-between gap-2 rounded-xl bg-white/90 px-3 py-2 shadow-sm">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-gray-900">
-                    {item.name}{' '}
-                    <span className="text-xs font-medium text-gray-500">
-                      ({item.type === 'anniversary' ? 'Anniversary' : 'Birthday'})
-                    </span>
+                <div className="min-w-0 flex-1">
+                  <p className="break-words text-sm font-semibold leading-snug text-gray-900">
+                    {item.name}
                   </p>
                   <p className="text-xs font-semibold text-brand">
-                    {item.d === 0 ? 'Today! 🎉' : 'Tomorrow ⏰'}
+                    {item.d === 0 ? 'Today! 🎉' : 'Tomorrow ⏰'} ·{' '}
+                    <span className="font-medium text-gray-500">
+                      {item.type === 'anniversary' ? 'Anniversary' : 'Birthday'}
+                    </span>
                   </p>
                 </div>
                 {item.phone && (
@@ -233,66 +233,78 @@ export default function Birthdays() {
         const Icon = meta.icon;
         const notifyOn = b.notify !== false;
         return (
-          <div key={b.id} className="card mb-2 flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-3">
+          <div key={b.id} className="card mb-2 !p-3.5">
+            <div className="flex items-start gap-3">
               <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${meta.badge}`}>
                 <Icon size={18} />
               </span>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <p className="truncate font-medium">{b.name}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${meta.badge}`}>
-                    {meta.label}
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="break-words text-[15px] font-semibold leading-snug text-gray-900">
+                    {b.name}
+                  </p>
+                  <span
+                    className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      b.d === 0
+                        ? 'bg-brand text-white'
+                        : b.d <= 7
+                        ? 'bg-brand-soft text-brand'
+                        : 'bg-gray-100 text-gray-500'
+                    }`}
+                  >
+                    {b.d === 0 ? 'Today 🎉' : b.d === 1 ? 'Tomorrow' : `${b.d} days`}
                   </span>
                 </div>
-                <p className="text-xs text-gray-400">
-                  {new Date(b.date + 'T00:00').toLocaleDateString('en-IN', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </p>
+
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${meta.badge}`}>
+                      {meta.label}
+                    </span>
+                    <span className="text-xs text-gray-400">
+                      {new Date(b.date + 'T00:00').toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      aria-label={notifyOn ? 'Mute reminder' : 'Enable reminder'}
+                      onClick={() => upd('birthdays', b.id, { notify: !notifyOn })}
+                      className={`btn-ghost !p-1.5 ${notifyOn ? 'border-brand/30 text-brand' : 'text-gray-300'}`}
+                      title={notifyOn ? 'Notification ON' : 'Notification OFF'}
+                    >
+                      {notifyOn ? <Bell size={14} /> : <BellOff size={14} />}
+                    </button>
+                    {b.phone && (
+                      <>
+                        <a href={`tel:${b.phone}`} aria-label="Call" className="btn-ghost !p-1.5">
+                          <Phone size={14} />
+                        </a>
+                        <a
+                          href={wish(b)}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Send wishes"
+                          className="btn-ghost !p-1.5"
+                        >
+                          <MessageCircle size={14} />
+                        </a>
+                      </>
+                    )}
+                    <button
+                      aria-label="Delete"
+                      onClick={() => del('birthdays', b.id)}
+                      className="p-1 text-gray-300 hover:text-red-500"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              <span
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                  b.d === 0
-                    ? 'bg-brand text-white'
-                    : b.d <= 7
-                    ? 'bg-brand-soft text-brand'
-                    : 'bg-gray-100 text-gray-500'
-                }`}
-              >
-                {b.d === 0 ? 'Today 🎉' : b.d === 1 ? 'Tomorrow' : `${b.d} days`}
-              </span>
-              <button
-                aria-label={notifyOn ? 'Mute reminder' : 'Enable reminder'}
-                onClick={() => upd('birthdays', b.id, { notify: !notifyOn })}
-                className={`btn-ghost !p-2 ${notifyOn ? 'text-brand border-brand/30' : 'text-gray-300'}`}
-                title={notifyOn ? 'Notification ON' : 'Notification OFF'}
-              >
-                {notifyOn ? <Bell size={14} /> : <BellOff size={14} />}
-              </button>
-              {b.phone && (
-                <>
-                  <a href={`tel:${b.phone}`} aria-label="Call" className="btn-ghost !p-2">
-                    <Phone size={15} />
-                  </a>
-                  <a
-                    href={wish(b)}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Send wishes"
-                    className="btn-ghost !p-2"
-                  >
-                    <MessageCircle size={15} />
-                  </a>
-                </>
-              )}
-              <button aria-label="Delete" onClick={() => del('birthdays', b.id)}>
-                <Trash2 size={15} className="text-gray-300" />
-              </button>
             </div>
           </div>
         );
