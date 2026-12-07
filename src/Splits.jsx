@@ -521,7 +521,6 @@ export default function Splits() {
         }
       />
 
-      {/* Splitwise Overall Balance Banner */}
       <div className="card mb-4 bg-gradient-to-r from-brand-soft via-orange-50/50 to-brand-soft !border-brand/20">
         <p className="text-xs font-medium text-gray-500">Overall total balance</p>
         <p className={`text-2xl font-bold mt-0.5 ${overallTotal > 0.005 ? 'text-green-600' : overallTotal < -0.005 ? 'text-red-500' : 'text-gray-700'}`}>
@@ -529,7 +528,7 @@ export default function Splits() {
         </p>
       </div>
 
-      {/* Main Switcher: Groups | Friends | Activity */}
+
       <div className="mb-4 grid grid-cols-3 rounded-xl bg-gray-100 p-1 text-xs font-semibold">
         {[
           ['groups', `Groups (${s.groups.length})`],
