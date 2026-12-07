@@ -449,7 +449,7 @@ export default function Splits() {
           </div>
         )}
 
-        {/* Group Modals */}
+
         {modal === 'expense' && (
           <ExpenseModal
             scope={scopeGroup}
@@ -757,10 +757,10 @@ function ActivityItemCard({ item, nm, groupName, onSelect }) {
         <span className="text-xs font-semibold block text-gray-900">{fmt(item.amount)}</span>
         <span
           className={`text-xs font-medium ${share.type === 'lent'
-              ? 'text-green-600'
-              : share.type === 'borrowed'
-                ? 'text-red-500'
-                : 'text-gray-400'
+            ? 'text-green-600'
+            : share.type === 'borrowed'
+              ? 'text-red-500'
+              : 'text-gray-400'
             }`}
         >
           {share.type === 'lent' && `you lent ${fmt(share.amount)}`}
