@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Users, BookOpen, Cake, StickyNote } from 'lucide-react';
+import { Users, BookOpen, Cake, CalendarDays, StickyNote } from 'lucide-react';
 import Splits from './Splits.jsx';
 import Ledger from './Ledger.jsx';
 import Birthdays from './Birthdays.jsx';
+import WorkCalendar from './WorkCalendar.jsx';
 import Notes from './Notes.jsx';
 import { useStore } from './store.jsx';
 import { daysTo } from './lib.js';
@@ -12,6 +13,7 @@ const TABS = [
   ['split', 'Split', Users, Splits],
   ['ledger', 'Ledger', BookOpen, Ledger],
   ['bday', 'Birthdays', Cake, Birthdays],
+  ['work', 'Calendar', CalendarDays, WorkCalendar],
   ['notes', 'Notes', StickyNote, Notes],
 ];
 
@@ -45,11 +47,11 @@ export default function App() {
           <button
             key={k}
             onClick={() => setTab(k)}
-            className={`relative flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] transition ${
+            className={`relative flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] transition ${
               tab === k ? 'font-semibold text-brand' : 'text-gray-400'
             }`}
           >
-            <span className={`relative rounded-full px-4 py-1 transition ${tab === k ? 'bg-brand-soft' : ''}`}>
+            <span className={`relative rounded-full px-3 py-1 transition ${tab === k ? 'bg-brand-soft' : ''}`}>
               <I size={20} />
               {k === 'bday' && dueCount > 0 && (
                 <span className="absolute right-2 top-0.5 grid h-4 min-w-[1rem] place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">

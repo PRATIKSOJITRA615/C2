@@ -11,6 +11,7 @@ const init = {
   ledger: [],
   birthdays: [],
   notes: [],
+  workLogs: [],
   notifSettings: DEFAULT_NOTIF_SETTINGS,
 };
 export const uid = () => Math.random().toString(36).slice(2, 9);
