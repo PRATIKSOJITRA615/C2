@@ -64,7 +64,7 @@ export default function WorkCalendar() {
   const [selectedDate, setSelectedDate] = useState(todayIso);
   const [cursor, setCursor] = useState({ y: initial.y, m: initial.m });
   const [query, setQuery] = useState('');
-  const [modalItem, setModalItem] = useState(null); // null | { mode: 'add', date } | { mode: 'edit', item }
+  const [modalItem, setModalItem] = useState(null); // null | { mode: 'add', date } 
 
   const logs = s.workLogs || [];
 
@@ -154,17 +154,15 @@ export default function WorkCalendar() {
       <div className="mb-4 grid grid-cols-2 rounded-xl bg-gray-100 p-1 text-xs font-semibold">
         <button
           onClick={() => setView('calendar')}
-          className={`rounded-lg py-2 transition ${
-            view === 'calendar' ? 'bg-white text-brand shadow-sm' : 'text-gray-500 hover:text-gray-800'
-          }`}
+          className={`rounded-lg py-2 transition ${view === 'calendar' ? 'bg-white text-brand shadow-sm' : 'text-gray-500 hover:text-gray-800'
+            }`}
         >
           Calendar
         </button>
         <button
           onClick={() => setView('history')}
-          className={`rounded-lg py-2 transition ${
-            view === 'history' ? 'bg-white text-brand shadow-sm' : 'text-gray-500 hover:text-gray-800'
-          }`}
+          className={`rounded-lg py-2 transition ${view === 'history' ? 'bg-white text-brand shadow-sm' : 'text-gray-500 hover:text-gray-800'
+            }`}
         >
           All Work ({logs.length})
         </button>
@@ -239,27 +237,24 @@ export default function WorkCalendar() {
                     key={cell.iso}
                     type="button"
                     onClick={() => setSelectedDate(cell.iso)}
-                    className={`relative flex h-11 flex-col items-center justify-center rounded-xl text-sm transition active:scale-95 ${
-                      isSelected
-                        ? 'bg-brand font-bold text-white shadow-sm'
-                        : isToday
+                    className={`relative flex h-11 flex-col items-center justify-center rounded-xl text-sm transition active:scale-95 ${isSelected
+                      ? 'bg-brand font-bold text-white shadow-sm'
+                      : isToday
                         ? 'bg-brand-soft/70 font-semibold text-brand ring-1 ring-brand/40'
                         : hasWork
-                        ? 'bg-gray-50 font-semibold text-gray-900 hover:bg-gray-100'
-                        : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                          ? 'bg-gray-50 font-semibold text-gray-900 hover:bg-gray-100'
+                          : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <span className="leading-none">{cell.day}</span>
                     {hasWork && (
                       <span
-                        className={`mt-1 flex items-center gap-0.5 text-[9px] font-bold leading-none ${
-                          isSelected ? 'text-white/95' : 'text-brand'
-                        }`}
+                        className={`mt-1 flex items-center gap-0.5 text-[9px] font-bold leading-none ${isSelected ? 'text-white/95' : 'text-brand'
+                          }`}
                       >
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            isSelected ? 'bg-white' : 'bg-brand'
-                          }`}
+                          className={`h-1.5 w-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-brand'
+                            }`}
                         />
                         {dayLogs.length > 1 && <span>{dayLogs.length}</span>}
                       </span>
@@ -392,9 +387,8 @@ function WorkItemCard({ item, dateLabel, onOpenDate, onToggleDone, onEdit, onDel
           type="button"
           onClick={onToggleDone}
           aria-label={isDone ? 'Mark as pending' : 'Mark as completed'}
-          className={`mt-0.5 shrink-0 transition ${
-            isDone ? 'text-emerald-600' : 'text-gray-300 hover:text-brand'
-          }`}
+          className={`mt-0.5 shrink-0 transition ${isDone ? 'text-emerald-600' : 'text-gray-300 hover:text-brand'
+            }`}
         >
           {isDone ? <CheckCircle2 size={20} /> : <Circle size={20} />}
         </button>
@@ -405,9 +399,8 @@ function WorkItemCard({ item, dateLabel, onOpenDate, onToggleDone, onEdit, onDel
               {tag.label}
             </span>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                isDone ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
-              }`}
+              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${isDone ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
+                }`}
             >
               {isDone ? 'Done' : 'In progress'}
             </span>
@@ -486,11 +479,10 @@ function WorkModal({ initialDate, editItem, onClose, onSave }) {
             key={t.id}
             type="button"
             onClick={() => setTag(t.id)}
-            className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
-              tag === t.id
-                ? 'border-brand bg-brand text-white'
-                : 'border-gray-200 bg-white text-gray-600'
-            }`}
+            className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${tag === t.id
+              ? 'border-brand bg-brand text-white'
+              : 'border-gray-200 bg-white text-gray-600'
+              }`}
           >
             {t.label}
           </button>
