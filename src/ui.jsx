@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-// Bottom-sheet modal used by every module
+
 export const Modal = ({ title, onClose, children }) => (
   <div className="fixed inset-0 z-50 flex items-end bg-black/40 anim-fade" onClick={onClose}>
     <div className="max-h-[90vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 anim-up" onClick={e => e.stopPropagation()}>
