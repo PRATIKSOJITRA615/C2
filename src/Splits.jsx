@@ -575,6 +575,7 @@ export default function Splits() {
             );
           })}
 
+
           {/* Friends non-group card */}
           <button
             onClick={() => { setScopeGroup('direct'); setGroupSubTab('expenses'); }}
