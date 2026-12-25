@@ -182,7 +182,7 @@ export function pairwiseDebts(exps = [], sets = []) {
   return out;
 }
 
-// User involvement & share in a single expense (for list badges)
+/* User involvement & share in a single expense (for list badges) */
 export function userExpenseShare(expense, userId = 'me') {
   const total = Number(expense.amount) || 0;
   const paid = expense.payers
