@@ -576,7 +576,7 @@ export default function Splits() {
           })}
 
 
-          {/* Friends non-group card */}
+          {/* Friends Non-group card */}
           <button
             onClick={() => { setScopeGroup('direct'); setGroupSubTab('expenses'); }}
             className="card flex w-full items-center justify-between text-left transition hover:border-gray-300 active:scale-[.99]"
