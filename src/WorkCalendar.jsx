@@ -60,7 +60,7 @@ export default function WorkCalendar() {
   const todayIso = today();
   const initial = parseIso(todayIso);
 
-  const [view, setView] = useState('calendar'); 
+  const [view, setView] = useState('calendar');
   const [selectedDate, setSelectedDate] = useState(todayIso);
   const [cursor, setCursor] = useState({ y: initial.y, m: initial.m });
   const [query, setQuery] = useState('');
@@ -170,7 +170,7 @@ export default function WorkCalendar() {
 
       {view === 'calendar' ? (
         <>
-          {/* Monthly Calendar Card */}
+
           <div className="card mb-4 !p-3.5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <button
