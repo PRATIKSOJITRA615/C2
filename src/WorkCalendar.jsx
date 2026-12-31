@@ -60,7 +60,7 @@ export default function WorkCalendar() {
   const todayIso = today();
   const initial = parseIso(todayIso);
 
-  const [view, setView] = useState('calendar'); // 'calendar' | 'history'
+  const [view, setView] = useState('calendar'); 
   const [selectedDate, setSelectedDate] = useState(todayIso);
   const [cursor, setCursor] = useState({ y: initial.y, m: initial.m });
   const [query, setQuery] = useState('');
