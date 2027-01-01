@@ -72,7 +72,7 @@ export async function getNotificationPermission() {
     }
   }
   if (typeof window !== 'undefined' && 'Notification' in window) {
-    return window.Notification.permission; // 'granted' | 'denied' | 'default'
+    return window.Notification.permission; // 'granted' , 'denied' , 'default'
   }
   return 'unsupported';
 }
