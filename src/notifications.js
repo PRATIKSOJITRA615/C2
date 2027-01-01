@@ -34,14 +34,14 @@ function markNotified(key) {
   try {
     const map = getNotifiedMap();
     const todayStr = today();
-    // Prune entries from previous days
+    // Prune entries from previous days.
     const cleaned = {};
     Object.entries(map).forEach(([k, v]) => {
       if (v === todayStr) cleaned[k] = v;
     });
     cleaned[key] = todayStr;
     localStorage.setItem(NOTIFIED_TODAY_KEY, JSON.stringify(cleaned));
-  } catch {}
+  } catch { }
 }
 
 function wasNotifiedToday(key) {
@@ -59,7 +59,7 @@ async function ensureChannel() {
       visibility: 1,
       vibration: true,
     });
-  } catch {}
+  } catch { }
 }
 
 export async function getNotificationPermission() {
@@ -147,7 +147,7 @@ export async function syncOccasionNotifications(items = [], settings = DEFAULT_N
       let prevIds = [];
       try {
         prevIds = JSON.parse(localStorage.getItem(SCHEDULED_IDS_KEY) || '[]');
-      } catch {}
+      } catch { }
       if (prevIds.length > 0) {
         await LocalNotifications.cancel({
           notifications: prevIds.map(id => ({ id })),
@@ -250,7 +250,7 @@ export async function syncOccasionNotifications(items = [], settings = DEFAULT_N
         SCHEDULED_IDS_KEY,
         JSON.stringify(notifications.map(n => n.id))
       );
-    } catch {}
+    } catch { }
     return;
   }
 
@@ -309,7 +309,7 @@ export async function sendTestNotification() {
 }
 
 export function onNotificationTap(callback) {
-  if (!Capacitor.isNativePlatform()) return () => {};
+  if (!Capacitor.isNativePlatform()) return () => { };
   let handlePromise = LocalNotifications.addListener(
     'localNotificationActionPerformed',
     action => {
@@ -317,6 +317,6 @@ export function onNotificationTap(callback) {
     }
   );
   return () => {
-    handlePromise.then(h => h.remove()).catch(() => {});
+    handlePromise.then(h => h.remove()).catch(() => { });
   };
 }
